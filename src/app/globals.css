@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Arabic Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Alexandria:wght@100;200;300;400;500;600;700;800;900&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap");
+
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-gold-dark font-cairo;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-cream; }
+  ::-webkit-scrollbar-thumb { @apply bg-champagne-gold/40 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-champagne-gold/60; }
+  ::selection { @apply bg-champagne-gold/20 text-gold-dark; }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-md border border-white/30 rounded-2xl shadow-lg;
+  }
+
+  .glow-border {
+    box-shadow:
+      0 0 15px rgba(201, 169, 110, 0.15),
+      0 0 30px rgba(201, 169, 110, 0.05);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #c9a96e 0%, #d4b896 50%, #a67c52 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-elegant {
+    @apply px-8 py-3 rounded-full font-cairo font-semibold text-lg
+           bg-gradient-to-r from-champagne-gold to-gold-light
+           text-white shadow-lg
+           hover:shadow-xl hover:scale-105
+           active:scale-95
+           transition-all duration-300 ease-out;
+  }
+
+  .section-container {
+    @apply max-w-4xl mx-auto px-6 py-16 md:py-24;
+  }
+
+  .decorative-line {
+    @apply w-24 h-[1px] bg-gradient-to-r from-transparent via-champagne-gold to-transparent mx-auto;
+  }
+
+  .decorative-line-thick {
+    @apply w-32 h-[2px] bg-gradient-to-r from-transparent via-champagne-gold to-transparent mx-auto;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+  .animation-delay-1000 { animation-delay: 1000ms; }
+}
+
+.lightbox-overlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm;
+}
+
+@keyframes particleFloat {
+  0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+.particle {
+  animation: particleFloat linear infinite;
+}
